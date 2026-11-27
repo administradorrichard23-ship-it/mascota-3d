@@ -1,0 +1,31 @@
+BITÁCORA DE USO DE INTELIGENCIA ARTIFICIAL
+Alumno: Richard Figueroa
+Actividad: Semana 13 - Escena Interactiva 3D con Shaders (Three.js)
+Fecha: 25 de noviembre de 2026
+
+====================================================================
+1. GENERACIÓN DE LA MASCOTA 3D (Estructura S·E·P·T)
+====================================================================
+- Herramientas de IA utilizadas:
+  * Meshy.ai: Generación del arte conceptual 2D inicial del personaje.
+  * Tripo3D (Modelo H2.5 Clásico con texturizado PBR): Conversión Image-to-3D y exportación gratuita del modelo optimizado en formato .glb (mascota.glb).
+
+- Prompt utilizado (en inglés para mayor precisión):
+  "Cute chibi blonde sorceress girl pet wearing a large pointed blue and pink wizard hat and blue magician outfit with gold accents, holding a small magic wand, stylized 3D anime figurine, standing cute pose facing forward, smooth matte skin, glossy gold metal and soft fabric texture"
+
+- Desglose de la fórmula S·E·P·T:
+  * S (Sujeto): Mascota hechicera estilo anime con sombrero puntiagudo azul/rosa y báculo mágico.
+  * E (Estilo): Figura estilizada 3D tipo coleccionable anime.
+  * P (Pose): De pie mirando al frente en pose estática.
+  * T (Textura): Piel mate suave, detalles metálicos dorados brillantes y tela suave.
+
+====================================================================
+2. ASISTENCIA EN DESARROLLO WEB 3D (Three.js y GLSL)
+====================================================================
+- Herramienta de IA utilizada: Asistente de IA (Gemini).
+
+- Implementación y decisiones técnicas resueltas:
+  1. Carga asíncrona y control de estado: Uso de THREE.GLTFLoader con sus tres callbacks (onLoad, onProgress y onError) vinculados en tiempo real al elemento HTML #estado. Se integraron las librerías locales de Three.js (r128) para garantizar compatibilidad y carga sin dependencia de CDNs externos.
+  2. Normalización espacial (Método M·E·C): Uso de THREE.Box3 para medir las dimensiones originales del modelo, escalarlo proporcionalmente a 2.5 unidades en su eje mayor y centrarlo exactamente en el origen (0, 0, 0).
+  3. ShaderMaterial personalizado (GLSL): Creación de un campo de energía envolvente mediante Vertex y Fragment Shaders propios que combinan efecto Fresnel en los bordes y ondas ascendentes dinámicas (cian y rosa), controladas en tiempo real desde un <input type="range"> HTML mediante la variable uniform uIntensity.
+  4. Animación procedural e interactividad estilo anime: Implementación de iluminación suave tipo estudio, levitación continua, círculo mágico de invocación con pilar de luz (botón "Invocar Mago") y disparo de proyectiles con partículas brillantes (botón "Ataque Mágico Oscuro").
